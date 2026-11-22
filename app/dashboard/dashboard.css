@@ -291,6 +291,21 @@
 .guide-edit-photo-current img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #f2f3f5; }
 .guide-keep-photo { align-self: flex-start; padding: 8px 0; border: 0; background: transparent; color: #69727e; font-size: 12px; font-weight: 700; }
 .guide-keep-photo:hover { color: #c83f31; }
+.agency-logo-field { display: grid; gap: 10px; }
+.agency-logo-field > label { font-size: 13px; font-weight: 700; }
+.agency-logo-preview { display: flex; align-items: center; gap: 13px; min-width: 0; padding: 10px 12px; border: 1px solid #e7e9ed; border-radius: 10px; background: #fafbfc; }
+.agency-logo-preview img { width: 76px; height: 62px; flex: none; object-fit: contain; border-radius: 6px; background: #fff; }
+.agency-logo-preview > div { display: grid; min-width: 0; gap: 4px; }
+.agency-logo-preview strong { overflow: hidden; color: #333b46; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.agency-logo-preview span { color: #8b939d; font-size: 11px; line-height: 1.45; }
+.agency-logo-clear { flex: none; margin-left: auto; padding: 7px; border: 0; background: transparent; color: #69727e; font-size: 11px; font-weight: 700; }
+.agency-logo-clear:hover { color: #c83f31; }
+.agency-logo-dropzone { min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 15px; border: 2px dashed #d7dce3; border-radius: 12px; background: #fafbfc; cursor: pointer; text-align: center; outline: none; transition: border-color .2s, background .2s; }
+.agency-logo-dropzone:hover, .agency-logo-dropzone:focus-visible, .agency-logo-dropzone.drag-active { border-color: #d64335; background: #fff7f5; }
+.agency-logo-dropzone.drag-reject { border-color: #b62d23; }
+.agency-logo-dropzone strong { color: #333b46; font-size: 13px; }
+.agency-logo-dropzone > span:last-child { color: #8b939d; font-size: 11px; }
+.agency-logo-upload-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #fff0ed; color: #d64335; }
 .modal-heading { display: flex; justify-content: space-between; gap: 15px; margin-bottom: 26px; }
 .modal-heading h2 { margin: 11px 0 7px; font-size: 26px; letter-spacing: -.04em; }
 .add-record-modal .modal-heading h2 { margin-top: 0; }
