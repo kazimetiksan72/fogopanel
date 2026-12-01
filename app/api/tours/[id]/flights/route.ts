@@ -50,20 +50,18 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const key = process.env.AVIATIONSTACK_API_KEY;
     if (!key) return NextResponse.json({ error: 'Uçuş servisi henüz yapılandırılmadı.' }, { status: 503 });
 
-    // The flight-code endpoint provides live flights. Future schedules require an airport code.
+    // Date-filtered searches require a paid plan. The flight-code lookup returns
+    // the latest available records; the UI shows each record's actual date.
     const url = new URL('https://api.aviationstack.com/v1/flights');
     url.searchParams.set('access_key', key);
     url.searchParams.set('flight_iata', code);
     url.searchParams.set('limit', '10');
-    const today = new Date().toISOString().slice(0, 10);
-    if (date <= today) url.searchParams.set('flight_date', date);
-
     const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(12000) });
     const payload = await response.json() as { data?: FlightRecord[]; error?: { code?: string } };
     if (!response.ok || payload.error) {
       const providerCode = payload.error?.code;
       const message = providerCode === 'function_access_restricted'
-        ? 'Bu tarih için uçuş sorgusu Aviationstack aboneliğinizde kullanılamıyor.'
+        ? 'Uçuş sorgusu Aviationstack aboneliğinizde kullanılamıyor.'
         : providerCode === 'usage_limit_reached' || providerCode === 'rate_limit_reached'
           ? 'Uçuş servisi kullanım sınırına ulaştı. Daha sonra tekrar deneyin.'
           : 'Uçuş bilgileri alınamadı. Lütfen tekrar deneyin.';
@@ -78,7 +76,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
         departure: cleanStop(item.departure),
         arrival: cleanStop(item.arrival),
       }));
-    return NextResponse.json({ date, flights, isReferenceDate: date > today }, { headers: { 'Cache-Control': 'no-store' } });
+    return NextResponse.json({ date, flights }, { headers: { 'Cache-Control': 'no-store' } });
   } catch {
     return NextResponse.json({ error: 'Uçuş servisine bağlanılamadı. Lütfen tekrar deneyin.' }, { status: 502 });
   }

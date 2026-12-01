@@ -50,7 +50,7 @@ export default function FlightLookup({ tourId, direction, date }: { tourId: stri
 
   return <section className="flight-lookup" aria-label={title}>
     <h4>{title}</h4>
-    <p>{date} tarihli tur günü için uçuş koduyla arama yapın. Bilgiler henüz kaydedilmez.</p>
+    <p>Uçuş koduyla mevcut bilgileri arayın. Tur günü: {date}. Sonuçlar henüz kaydedilmez.</p>
     {isFutureDate && <p className="flight-date-notice">İleri tarihli uçuşlar Aviationstack&apos;te yalnızca uçuş koduyla doğrulanamıyor. Arama güncel uçuş verisini gösterebilir; sonucu tur tarihiyle karşılaştırın.</p>}
     <div className="flight-lookup-controls">
       <input aria-label={`${title} kodu`} placeholder="Örn. TK1234" value={code} maxLength={12} onChange={(event) => { setCode(event.target.value); setFlights(null); setError(''); }} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); void search(); } }} />
