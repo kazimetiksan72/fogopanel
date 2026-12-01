@@ -155,6 +155,7 @@
 .flight-lookup-controls button { min-width: 80px; }
 .flight-results { margin-top: 16px; }
 .flight-date-notice { padding: 10px 12px; border-radius: 8px; background: #fff7e8; color: #7f5b16; font-size: 13px; }
+.flight-lookup > .flight-date-notice { color: #7f5b16; }
 .flight-result { margin-top: 12px; padding: 16px; border: 1px solid #e8eaee; border-radius: 10px; }
 .flight-result-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 15px; color: #66717d; font-size: 13px; }
 .flight-result-title strong { color: #20252d; font-size: 17px; }

@@ -29,6 +29,7 @@ export default function FlightLookup({ tourId, direction, date }: { tourId: stri
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const title = direction === 'outbound' ? 'Gidiş Uçuşu' : 'Dönüş Uçuşu';
+  const isFutureDate = date > new Date().toISOString().slice(0, 10);
 
   async function search() {
     if (loading) return;
@@ -50,13 +51,14 @@ export default function FlightLookup({ tourId, direction, date }: { tourId: stri
   return <section className="flight-lookup" aria-label={title}>
     <h4>{title}</h4>
     <p>{date} tarihli tur günü için uçuş koduyla arama yapın. Bilgiler henüz kaydedilmez.</p>
+    {isFutureDate && <p className="flight-date-notice">İleri tarihli uçuşlar Aviationstack&apos;te yalnızca uçuş koduyla doğrulanamıyor. Arama güncel uçuş verisini gösterebilir; sonucu tur tarihiyle karşılaştırın.</p>}
     <div className="flight-lookup-controls">
       <input aria-label={`${title} kodu`} placeholder="Örn. TK1234" value={code} maxLength={12} onChange={(event) => { setCode(event.target.value); setFlights(null); setError(''); }} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); void search(); } }} />
       <button type="button" className="cancel-button" disabled={loading} onClick={() => void search()}>{loading ? 'Aranıyor…' : 'Ara'}</button>
     </div>
     {error && <p className="form-error" role="alert">{error}</p>}
     {flights && <div className="flight-results" role="status">
-      {flights.length === 0 ? <p>Bu kod için uçuş bulunamadı.</p> : <>
+      {flights.length === 0 ? <p>Bu kod için uçuş bulunamadı.{isFutureDate ? ' İleri tarihli uçuşlar için kalkış havalimanı bilgisi de gerekebilir.' : ''}</p> : <>
         {(date !== searchedDate || flights.some((flight) => flight.date !== searchedDate)) && <p className="flight-date-notice">Tur günü için kesinleşmiş uçuş bulunamadı. Aşağıdaki bilgiler farklı tarihteki uçuşlara ait olabilir; tarihleri kontrol edin. Tur tarihini değiştirdiyseniz önce Kaydet&apos;e basın.</p>}
         {flights.map((flight, index) => <article className="flight-result" key={`${flight.code}-${flight.date}-${index}`}>
           <div className="flight-result-title"><strong>{flight.code}</strong><span>{flight.airline || 'Havayolu bilinmiyor'}</span>{flight.date && <span>{flight.date}</span>}{flight.status && <span>{flight.status}</span>}</div>
