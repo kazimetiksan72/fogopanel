@@ -147,22 +147,8 @@
 .tour-day-panel { min-height: 165px; padding: 34px 28px; outline: none; }
 .tour-day-panel-count { color: #d64335; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
 .tour-day-panel h3 { margin: 10px 0 0; color: #20252d; font-size: 26px; letter-spacing: -.035em; }
-.flight-lookup { margin-top: 28px; padding: 20px; border: 1px solid #e8eaee; border-radius: 14px; background: #fff; }
-.flight-lookup h4 { margin: 0; color: #20252d; font-size: 17px; }
-.flight-lookup > p { margin: 8px 0 16px; color: #737d89; font-size: 13px; }
-.flight-lookup-controls { display: flex; gap: 10px; }
-.flight-lookup-controls input { width: min(100%, 260px); min-height: 40px; padding: 0 12px; border: 1px solid #dfe3e8; border-radius: 9px; font: inherit; }
-.flight-lookup-controls button { min-width: 80px; }
-.flight-results { margin-top: 16px; }
-.flight-date-notice { padding: 10px 12px; border-radius: 8px; background: #fff7e8; color: #7f5b16; font-size: 13px; }
-.flight-lookup > .flight-date-notice { color: #7f5b16; }
-.flight-result { margin-top: 12px; padding: 16px; border: 1px solid #e8eaee; border-radius: 10px; }
-.flight-result-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 15px; color: #66717d; font-size: 13px; }
-.flight-result-title strong { color: #20252d; font-size: 17px; }
-.flight-route { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.flight-stop { display: flex; flex-direction: column; gap: 5px; color: #343c46; font-size: 13px; }
-.flight-stop strong { color: #20252d; }
-.flight-stop small { color: #6e7883; }
+.tour-flight-fields { margin-top: 22px; padding-top: 22px; border-top: 1px solid #eef0f2; }
+.tour-flight-fields h3 { margin: 0 0 16px; color: #20252d; font-size: 17px; }
 .tour-days-empty { margin: 0; padding: 28px; color: #7b8490; font-size: 13px; }
 .tour-visits-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 34px; padding-bottom: 14px; border-bottom: 1px solid #eef0f2; }
 .tour-visits-heading h4 { margin: 0; color: #303944; font-size: 15px; }

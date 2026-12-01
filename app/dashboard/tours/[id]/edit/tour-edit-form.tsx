@@ -9,11 +9,10 @@ import SortableVisitRow, { type PlaceContact } from './sortable-visit-row';
 import VisitEditorModal, { type VisitDraft } from './visit-editor-modal';
 import type { PlacePhoto } from './place-photo-carousel';
 import TourParticipantsPanel from './tour-participants-panel';
-import FlightLookup from './flight-lookup';
 
 type AgencyOption = { id: string; name: string };
 type GuideOption = { id: string; name: string };
-type TourFields = { name: string; agencyId: string; guideId: string; startDate: string; endDate: string };
+type TourFields = { name: string; agencyId: string; guideId: string; startDate: string; endDate: string; outboundFlightCode: string; returnFlightCode: string };
 type EditTab = 'info' | 'days' | 'participants';
 type Visit = { key: string; placeId: string; placeName?: string; photos?: PlacePhoto[]; contact?: PlaceContact; note: string };
 type DayPlan = { date: string; visits: Visit[] };
@@ -168,6 +167,13 @@ export default function TourEditForm({ id, initial, agencies, guides, lockedAgen
           <div className="field"><label htmlFor="editTourStartDate">Başlama Tarihi</label><input id="editTourStartDate" type="date" value={form.startDate} onChange={(event) => update('startDate', event.target.value)} required /></div>
           <div className="field"><label htmlFor="editTourEndDate">Bitiş Tarihi</label><input id="editTourEndDate" type="date" min={form.startDate || undefined} value={form.endDate} onChange={(event) => update('endDate', event.target.value)} required /></div>
         </div>
+        <div className="tour-flight-fields">
+          <h3>Uçuş Bilgileri</h3>
+          <div className="form-row">
+            <div className="field"><label htmlFor="outboundFlightCode">Gidiş Uçuş Kodu <span className="optional-label">(isteğe bağlı)</span></label><input id="outboundFlightCode" value={form.outboundFlightCode} onChange={(event) => update('outboundFlightCode', event.target.value.replace(/\s/g, '').toUpperCase())} maxLength={8} placeholder="Örn. TK2714" /></div>
+            <div className="field"><label htmlFor="returnFlightCode">Dönüş Uçuş Kodu <span className="optional-label">(isteğe bağlı)</span></label><input id="returnFlightCode" value={form.returnFlightCode} onChange={(event) => update('returnFlightCode', event.target.value.replace(/\s/g, '').toUpperCase())} maxLength={8} placeholder="Örn. TK2715" /></div>
+          </div>
+        </div>
       </div>
     </div>
     </div>
@@ -192,8 +198,6 @@ export default function TourEditForm({ id, initial, agencies, guides, lockedAgen
         <div id="tour-day-panel" className="tour-day-panel" role="tabpanel" aria-labelledby={`tour-day-tab-${activeDay}`} tabIndex={0}>
           <span className="tour-day-panel-count">{activeDay + 1}. GÜN / {days.length} GÜN</span>
           <h3>{dateFormatter.format(days[activeDay])}</h3>
-          {activeDay === 0 && <FlightLookup key={`outbound-${activeDate}`} tourId={id} direction="outbound" date={activeDate!} />}
-          {activeDay === days.length - 1 && <FlightLookup key={`return-${activeDate}`} tourId={id} direction="return" date={activeDate!} />}
           <div className="tour-visits-heading"><h4>Gezilecek Yerler</h4><button type="button" className="cancel-button" onClick={() => setVisitEditor({ date: activeDate!, placeId: '', placeName: '', note: '' })}>＋ Yer Ekle</button></div>
           {activeVisits.length ? <DndContext id={`tour-visits-${id}-${activeDate}`} sensors={sensors} collisionDetection={closestCenter} onDragEnd={({ active, over }) => {
             if (!activeDate || !over || active.id === over.id) return;
