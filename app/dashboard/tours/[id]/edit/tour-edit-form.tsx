@@ -9,6 +9,7 @@ import SortableVisitRow, { type PlaceContact } from './sortable-visit-row';
 import VisitEditorModal, { type VisitDraft } from './visit-editor-modal';
 import type { PlacePhoto } from './place-photo-carousel';
 import TourParticipantsPanel from './tour-participants-panel';
+import FlightLookup from './flight-lookup';
 
 type AgencyOption = { id: string; name: string };
 type GuideOption = { id: string; name: string };
@@ -191,6 +192,8 @@ export default function TourEditForm({ id, initial, agencies, guides, lockedAgen
         <div id="tour-day-panel" className="tour-day-panel" role="tabpanel" aria-labelledby={`tour-day-tab-${activeDay}`} tabIndex={0}>
           <span className="tour-day-panel-count">{activeDay + 1}. GÜN / {days.length} GÜN</span>
           <h3>{dateFormatter.format(days[activeDay])}</h3>
+          {activeDay === 0 && <FlightLookup key={`outbound-${activeDate}`} tourId={id} direction="outbound" date={activeDate!} />}
+          {activeDay === days.length - 1 && <FlightLookup key={`return-${activeDate}`} tourId={id} direction="return" date={activeDate!} />}
           <div className="tour-visits-heading"><h4>Gezilecek Yerler</h4><button type="button" className="cancel-button" onClick={() => setVisitEditor({ date: activeDate!, placeId: '', placeName: '', note: '' })}>＋ Yer Ekle</button></div>
           {activeVisits.length ? <DndContext id={`tour-visits-${id}-${activeDate}`} sensors={sensors} collisionDetection={closestCenter} onDragEnd={({ active, over }) => {
             if (!activeDate || !over || active.id === over.id) return;
