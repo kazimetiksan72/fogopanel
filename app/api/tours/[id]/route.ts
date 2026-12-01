@@ -24,7 +24,11 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   catch { return NextResponse.json({ error: 'Geçersiz istek.' }, { status: 400 }); }
   if (!body || typeof body !== 'object' || Array.isArray(body)) return NextResponse.json({ error: 'Geçersiz istek.' }, { status: 400 });
   const input = body as Record<string, unknown>;
-  if (Object.keys(input).some((key) => !['name', 'agencyId', 'guideId', 'startDate', 'endDate', 'outboundFlightCode', 'returnFlightCode', 'dayPlans'].includes(key))) {
+  const flightDetailFields = [
+    'outboundFlightTime', 'outboundDepartureAirport', 'outboundArrivalAirport',
+    'returnFlightTime', 'returnDepartureAirport', 'returnArrivalAirport',
+  ] as const;
+  if (Object.keys(input).some((key) => !['name', 'agencyId', 'guideId', 'startDate', 'endDate', 'outboundFlightCode', 'returnFlightCode', 'dayPlans', ...flightDetailFields].includes(key))) {
     return NextResponse.json({ error: 'Geçersiz alan.' }, { status: 400 });
   }
 
@@ -42,6 +46,16 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   const returnFlightCode = typeof input.returnFlightCode === 'string' ? input.returnFlightCode.replace(/\s/g, '').toUpperCase() : '';
   if ([outboundFlightCode, returnFlightCode].some((code) => code !== '' && !/^[A-Z0-9]{2,8}$/.test(code))) {
     return NextResponse.json({ error: 'Uçuş kodları 2-8 harf veya rakam içermeli.' }, { status: 400 });
+  }
+  const flightDetails: Record<string, string> = {};
+  for (const field of flightDetailFields) {
+    if (!Object.hasOwn(input, field)) continue;
+    if (typeof input[field] !== 'string') return NextResponse.json({ error: 'Uçuş bilgilerini kontrol edin.' }, { status: 400 });
+    const value = input[field].trim();
+    if (field.endsWith('Time') ? value !== '' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(value) : value.length > 120) {
+      return NextResponse.json({ error: 'Uçuş saati veya havalimanı bilgisini kontrol edin.' }, { status: 400 });
+    }
+    flightDetails[field] = value;
   }
   const startDate = parseDate(input.startDate);
   const endDate = parseDate(input.endDate);
@@ -106,7 +120,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     }
     const result = await db.collection('tours').updateOne(
       { _id: new ObjectId(id), ...(viewer.isAdmin ? {} : { createdByAgencyId: viewer.agencyId! }) },
-      { $set: { name, agencyId, ...(guideIdProvided ? { guideId } : {}), startDate, endDate, ...(outboundFlightProvided ? { outboundFlightCode } : {}), ...(returnFlightProvided ? { returnFlightCode } : {}), ...(dayPlans ? { dayPlans } : {}), updatedAt: new Date() }, $unset: { type: '' } },
+      { $set: { name, agencyId, ...(guideIdProvided ? { guideId } : {}), startDate, endDate, ...(outboundFlightProvided ? { outboundFlightCode } : {}), ...(returnFlightProvided ? { returnFlightCode } : {}), ...flightDetails, ...(dayPlans ? { dayPlans } : {}), updatedAt: new Date() }, $unset: { type: '' } },
     );
     if (!result.matchedCount) return NextResponse.json({ error: 'Tur bulunamadı.' }, { status: 404 });
     return NextResponse.json({ ok: true });

@@ -15,6 +15,12 @@ type Tour = {
   endDate: Date;
   outboundFlightCode?: string;
   returnFlightCode?: string;
+  outboundFlightTime?: string;
+  outboundDepartureAirport?: string;
+  outboundArrivalAirport?: string;
+  returnFlightTime?: string;
+  returnDepartureAirport?: string;
+  returnArrivalAirport?: string;
   dayPlans?: { date: string; visits: { placeId: string; note?: string }[] }[];
 };
 
@@ -54,6 +60,12 @@ export default async function TourEditPage({ params }: { params: Promise<{ id: s
         endDate: tour.endDate.toISOString().slice(0, 10),
         outboundFlightCode: tour.outboundFlightCode || '',
         returnFlightCode: tour.returnFlightCode || '',
+        outboundFlightTime: tour.outboundFlightTime || '',
+        outboundDepartureAirport: tour.outboundDepartureAirport || '',
+        outboundArrivalAirport: tour.outboundArrivalAirport || '',
+        returnFlightTime: tour.returnFlightTime || '',
+        returnDepartureAirport: tour.returnDepartureAirport || '',
+        returnArrivalAirport: tour.returnArrivalAirport || '',
       }}
       agencies={agencies.map((agency) => ({ id: agency._id.toString(), name: agency.name }))}
       guides={guides.map((guide) => ({ id: guide._id.toString(), name: `${guide.firstName} ${guide.lastName}`.trim() }))}

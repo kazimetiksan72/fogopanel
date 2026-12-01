@@ -12,7 +12,11 @@ import TourParticipantsPanel from './tour-participants-panel';
 
 type AgencyOption = { id: string; name: string };
 type GuideOption = { id: string; name: string };
-type TourFields = { name: string; agencyId: string; guideId: string; startDate: string; endDate: string; outboundFlightCode: string; returnFlightCode: string };
+type TourFields = {
+  name: string; agencyId: string; guideId: string; startDate: string; endDate: string;
+  outboundFlightCode: string; outboundFlightTime: string; outboundDepartureAirport: string; outboundArrivalAirport: string;
+  returnFlightCode: string; returnFlightTime: string; returnDepartureAirport: string; returnArrivalAirport: string;
+};
 type EditTab = 'info' | 'days' | 'participants';
 type Visit = { key: string; placeId: string; placeName?: string; photos?: PlacePhoto[]; contact?: PlaceContact; note: string };
 type DayPlan = { date: string; visits: Visit[] };
@@ -169,9 +173,27 @@ export default function TourEditForm({ id, initial, agencies, guides, lockedAgen
         </div>
         <div className="tour-flight-fields">
           <h3>Uçuş Bilgileri</h3>
-          <div className="form-row">
-            <div className="field"><label htmlFor="outboundFlightCode">Gidiş Uçuş Kodu <span className="optional-label">(isteğe bağlı)</span></label><input id="outboundFlightCode" value={form.outboundFlightCode} onChange={(event) => update('outboundFlightCode', event.target.value.replace(/\s/g, '').toUpperCase())} maxLength={8} placeholder="Örn. TK2714" /></div>
-            <div className="field"><label htmlFor="returnFlightCode">Dönüş Uçuş Kodu <span className="optional-label">(isteğe bağlı)</span></label><input id="returnFlightCode" value={form.returnFlightCode} onChange={(event) => update('returnFlightCode', event.target.value.replace(/\s/g, '').toUpperCase())} maxLength={8} placeholder="Örn. TK2715" /></div>
+          <div className="tour-flight-direction">
+            <h4>Gidiş Uçuşu</h4>
+            <div className="form-row">
+              <div className="field"><label htmlFor="outboundFlightCode">Uçuş Kodu</label><input id="outboundFlightCode" value={form.outboundFlightCode} onChange={(event) => update('outboundFlightCode', event.target.value.replace(/\s/g, '').toUpperCase())} maxLength={8} placeholder="Örn. TK2714" /></div>
+              <div className="field"><label htmlFor="outboundFlightTime">Uçuş Saati</label><input id="outboundFlightTime" type="time" value={form.outboundFlightTime} onChange={(event) => update('outboundFlightTime', event.target.value)} /></div>
+            </div>
+            <div className="form-row">
+              <div className="field"><label htmlFor="outboundDepartureAirport">Kalkış Havalimanı</label><input id="outboundDepartureAirport" value={form.outboundDepartureAirport} onChange={(event) => update('outboundDepartureAirport', event.target.value)} maxLength={120} placeholder="Örn. İstanbul Havalimanı" /></div>
+              <div className="field"><label htmlFor="outboundArrivalAirport">Varış Havalimanı</label><input id="outboundArrivalAirport" value={form.outboundArrivalAirport} onChange={(event) => update('outboundArrivalAirport', event.target.value)} maxLength={120} placeholder="Örn. İzmir Adnan Menderes Havalimanı" /></div>
+            </div>
+          </div>
+          <div className="tour-flight-direction">
+            <h4>Dönüş Uçuşu</h4>
+            <div className="form-row">
+              <div className="field"><label htmlFor="returnFlightCode">Uçuş Kodu</label><input id="returnFlightCode" value={form.returnFlightCode} onChange={(event) => update('returnFlightCode', event.target.value.replace(/\s/g, '').toUpperCase())} maxLength={8} placeholder="Örn. TK2715" /></div>
+              <div className="field"><label htmlFor="returnFlightTime">Uçuş Saati</label><input id="returnFlightTime" type="time" value={form.returnFlightTime} onChange={(event) => update('returnFlightTime', event.target.value)} /></div>
+            </div>
+            <div className="form-row">
+              <div className="field"><label htmlFor="returnDepartureAirport">Kalkış Havalimanı</label><input id="returnDepartureAirport" value={form.returnDepartureAirport} onChange={(event) => update('returnDepartureAirport', event.target.value)} maxLength={120} placeholder="Örn. İzmir Adnan Menderes Havalimanı" /></div>
+              <div className="field"><label htmlFor="returnArrivalAirport">Varış Havalimanı</label><input id="returnArrivalAirport" value={form.returnArrivalAirport} onChange={(event) => update('returnArrivalAirport', event.target.value)} maxLength={120} placeholder="Örn. İstanbul Havalimanı" /></div>
+            </div>
           </div>
         </div>
       </div>
