@@ -16,9 +16,13 @@ type Tour = {
   outboundFlightCode?: string;
   returnFlightCode?: string;
   outboundFlightTime?: string;
+  outboundDepartureTime?: string;
+  outboundArrivalTime?: string;
   outboundDepartureAirport?: string;
   outboundArrivalAirport?: string;
   returnFlightTime?: string;
+  returnDepartureTime?: string;
+  returnArrivalTime?: string;
   returnDepartureAirport?: string;
   returnArrivalAirport?: string;
   dayPlans?: { date: string; visits: { placeId: string; note?: string }[] }[];
@@ -60,10 +64,12 @@ export default async function TourEditPage({ params }: { params: Promise<{ id: s
         endDate: tour.endDate.toISOString().slice(0, 10),
         outboundFlightCode: tour.outboundFlightCode || '',
         returnFlightCode: tour.returnFlightCode || '',
-        outboundFlightTime: tour.outboundFlightTime || '',
+        outboundDepartureTime: tour.outboundDepartureTime || tour.outboundFlightTime || '',
+        outboundArrivalTime: tour.outboundArrivalTime || '',
         outboundDepartureAirport: tour.outboundDepartureAirport || '',
         outboundArrivalAirport: tour.outboundArrivalAirport || '',
-        returnFlightTime: tour.returnFlightTime || '',
+        returnDepartureTime: tour.returnDepartureTime || tour.returnFlightTime || '',
+        returnArrivalTime: tour.returnArrivalTime || '',
         returnDepartureAirport: tour.returnDepartureAirport || '',
         returnArrivalAirport: tour.returnArrivalAirport || '',
       }}

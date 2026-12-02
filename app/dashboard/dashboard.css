@@ -151,6 +151,7 @@
 .tour-flight-fields h3 { margin: 0 0 16px; color: #20252d; font-size: 17px; }
 .tour-flight-direction + .tour-flight-direction { margin-top: 22px; padding-top: 22px; border-top: 1px solid #eef0f2; }
 .tour-flight-direction h4 { margin: 0 0 14px; color: #303944; font-size: 15px; }
+.tour-flight-direction > .field { margin-bottom: 15px; }
 .tour-flight-direction .form-row + .form-row { margin-top: 15px; }
 .tour-days-empty { margin: 0; padding: 28px; color: #7b8490; font-size: 13px; }
 .tour-visits-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 34px; padding-bottom: 14px; border-bottom: 1px solid #eef0f2; }

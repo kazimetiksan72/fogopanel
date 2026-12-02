@@ -25,8 +25,8 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   if (!body || typeof body !== 'object' || Array.isArray(body)) return NextResponse.json({ error: 'Geçersiz istek.' }, { status: 400 });
   const input = body as Record<string, unknown>;
   const flightDetailFields = [
-    'outboundFlightTime', 'outboundDepartureAirport', 'outboundArrivalAirport',
-    'returnFlightTime', 'returnDepartureAirport', 'returnArrivalAirport',
+    'outboundDepartureTime', 'outboundArrivalTime', 'outboundDepartureAirport', 'outboundArrivalAirport',
+    'returnDepartureTime', 'returnArrivalTime', 'returnDepartureAirport', 'returnArrivalAirport',
   ] as const;
   if (Object.keys(input).some((key) => !['name', 'agencyId', 'guideId', 'startDate', 'endDate', 'outboundFlightCode', 'returnFlightCode', 'dayPlans', ...flightDetailFields].includes(key))) {
     return NextResponse.json({ error: 'Geçersiz alan.' }, { status: 400 });
@@ -120,7 +120,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     }
     const result = await db.collection('tours').updateOne(
       { _id: new ObjectId(id), ...(viewer.isAdmin ? {} : { createdByAgencyId: viewer.agencyId! }) },
-      { $set: { name, agencyId, ...(guideIdProvided ? { guideId } : {}), startDate, endDate, ...(outboundFlightProvided ? { outboundFlightCode } : {}), ...(returnFlightProvided ? { returnFlightCode } : {}), ...flightDetails, ...(dayPlans ? { dayPlans } : {}), updatedAt: new Date() }, $unset: { type: '' } },
+      { $set: { name, agencyId, ...(guideIdProvided ? { guideId } : {}), startDate, endDate, ...(outboundFlightProvided ? { outboundFlightCode } : {}), ...(returnFlightProvided ? { returnFlightCode } : {}), ...flightDetails, ...(dayPlans ? { dayPlans } : {}), updatedAt: new Date() }, $unset: { type: '', ...(Object.hasOwn(input, 'outboundDepartureTime') ? { outboundFlightTime: '' } : {}), ...(Object.hasOwn(input, 'returnDepartureTime') ? { returnFlightTime: '' } : {}) } },
     );
     if (!result.matchedCount) return NextResponse.json({ error: 'Tur bulunamadı.' }, { status: 404 });
     return NextResponse.json({ ok: true });
